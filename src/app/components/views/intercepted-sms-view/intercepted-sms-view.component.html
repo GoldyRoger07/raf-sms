@@ -1,0 +1,31 @@
+<div class="h-full w-full">
+  <ion-list lines="none" class="h-full">
+    <ion-searchbar show-clear-button="focus"></ion-searchbar>
+    @for(im of interceptedMessages; track $index){
+        <ion-item class="pb-2">
+            <div class="flex gap-2 w-full">
+              @if(im.isSend){
+                <ion-button shape="round">
+                  <ion-icon class="text-white" name="checkmark-outline"></ion-icon>
+                </ion-button>
+              }@else {
+                <ion-button shape="round">
+                  <ion-icon class="text-white" name="refresh-outline"></ion-icon>
+                </ion-button>
+              }
+              
+              <div class="flex flex-col w-full">
+                <div class="flex justify-between items-center w-full">
+                  <span class="font-bold">{{im.sender}}</span>
+                  <span class="text-xs text-gray-500">{{im.createdAt | date}}</span>
+                </div>
+                <p class="text-gray-300 truncate w-[220px]">
+                  {{im.content}}
+                </p>
+              </div>  
+            </div>                                                  
+        </ion-item>
+    }
+    
+  </ion-list>
+</div>

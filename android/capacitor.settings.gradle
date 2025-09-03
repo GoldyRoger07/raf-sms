@@ -1,0 +1,7 @@
+// Include Capacitor's core Android project
+include ':capacitor-android'
+project(':capacitor-android').projectDir = new File('../../node_modules/@capacitor/android/android')
+
+// Include a custom Capacitor plugin (example)
+include ':capacitor-custom-plugin'
+project(':capacitor-custom-plugin').projectDir = new File('../../node_modules/@custom-capacitor/plugin/android')
