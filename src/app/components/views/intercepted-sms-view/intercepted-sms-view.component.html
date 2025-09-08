@@ -1,31 +1,61 @@
-<div class="h-full w-full">
-  <ion-list lines="none" class="h-full">
-    <ion-searchbar show-clear-button="focus"></ion-searchbar>
+<!-- @let interceptedMessages = interceptedMessages$ | async; -->
+<div class="h-full w-full bg-[var(--ion-toolbar-background)]">
+  <form [formGroup]="search">
+      <ion-searchbar formControlName="content"  show-clear-button="focus" [debounce]="500"></ion-searchbar>
+  </form>
+  <ion-list lines="none" class=" h-[calc(100%-58px)] overflow-y-auto">
+    
+    
     @for(im of interceptedMessages; track $index){
-        <ion-item class="pb-2">
-            <div class="flex gap-2 w-full">
+        <ion-item [button]="true" >
+            <div class="flex gap-[8px] w-full pt-2 pb-3">
+              
               @if(im.isSend){
-                <ion-button shape="round">
-                  <ion-icon class="text-white" name="checkmark-outline"></ion-icon>
+                <ion-button shape="round" class="bg-[var(--ion-color-primary)] w-[50px] h-[50px] flex items-center justify-center rounded-full">
+                  <ion-icon class="text-white text-3xl" name="checkmark-outline"></ion-icon>
                 </ion-button>
+        
               }@else {
-                <ion-button shape="round">
-                  <ion-icon class="text-white" name="refresh-outline"></ion-icon>
+                <ion-button shape="round" class="bg-[var(--ion-color-primary)] w-[50px] h-[50px] flex items-center justify-center rounded-full">
+                  <ion-icon class="text-white text-3xl" name="refresh-outline"></ion-icon>
                 </ion-button>
               }
+                
               
-              <div class="flex flex-col w-full">
+              
+              <div class="flex flex-col gap-2 justify-center w-[calc(100%-63px)]" (click)="onClickMessage(im)">
                 <div class="flex justify-between items-center w-full">
                   <span class="font-bold">{{im.sender}}</span>
-                  <span class="text-xs text-gray-500">{{im.createdAt | date}}</span>
+                  <span class="text-xs text-gray-500">
+                    @if(isToday(im.createdAt)){ 
+                      {{im.createdAt | date:'hh:mm a'}}
+                    }@else{
+                      {{im.createdAt | date:'dd/MM/yyyy'}}
+                    }
+                    
+                  </span>
                 </div>
                 <p class="text-gray-300 truncate w-[220px]">
                   {{im.content}}
                 </p>
               </div>  
             </div>                                                  
-        </ion-item>
+    </ion-item>
+      
+    }@empty {
+      <div class="h-full flex items-center  justify-center">
+          <p class="text-center text-gray-500 translate-y-[-100%]">No intercepted message</p>
+      </div>
     }
+
+    
     
   </ion-list>
 </div>
+<ion-alert
+  [isOpen]="isAlertOpen"
+  [header]="alertHeader"
+  [message]="alertMsg"
+  [buttons]="alertButtons"
+  (didDismiss)="setOpen(false)"
+></ion-alert>

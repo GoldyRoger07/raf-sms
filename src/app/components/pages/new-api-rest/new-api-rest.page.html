@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="['/folder/api-rest']">
+        <ion-icon class="text-4xl" name="close-outline"></ion-icon>
+      </ion-button>
+
+    </ion-buttons>
+    
+    <ion-title>New Api Rest</ion-title>
+    
+    <ion-buttons slot="end">
+        <ion-button id="elip" (click)="save()" color="none" class="shadow-none border-0 text-white ">
+            <ion-icon class="text-4xl" ios="ellipsis-horizontal" md="checkmark-outline"></ion-icon>
+        </ion-button>
+    </ion-buttons>
+
+    
+    
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list lines="none" class="h-full">
+    <ion-item class="py-2" [button]="true" (click)="showEditModal('Name', apiRest.name)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Name</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.name}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+    <ion-item class="py-2" [button]="true" (click)="showEditModal('Base Url', apiRest.baseUrl)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Base Url</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.baseUrl}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item class="py-2" [button]="true" (click)="showEditModal('Login Url', apiRest.loginUrl)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Login Url</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.loginUrl}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+    <ion-item class="py-2" [button]="true" (click)="showEditModal('Message Url', apiRest.messageUrl)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Message Url</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.messageUrl}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
+</ion-content>
+<ion-modal [isOpen]="isOpen" (didDismiss)="onDismiss()"  [initialBreakpoint]="0.7" [breakpoints]="[0,0.5, 0.7]">
+    <ng-template>
+      <div class="w-full h-full flex flex-col justify-start p-3 gap-2">
+        <ion-input [label]="currentLabel" labelPlacement="floating" [(ngModel)]="currentValue" placeholder="Enter text"></ion-input>
+        <ion-button class="m-0" (click)="closeModal()">Ok</ion-button>
+      </div>
+      
+    </ng-template>
+</ion-modal>
+<!-- (didDismiss)="setResult($event)" -->

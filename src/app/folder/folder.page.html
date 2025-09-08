@@ -1,4 +1,5 @@
-<ion-header [translucent]="true">
+<ion-header >
+  <!-- @let smsList = (smsList$ | async); -->
   <ion-toolbar class="flex items-center w-full">
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
@@ -8,10 +9,20 @@
   </ion-toolbar>
 </ion-header>
 <ion-content>
-  @if(folder === 'settings'){
+  @if(folder === 'target-messages'){
     <settings-view/>
+  }@else if(folder === 'api-rest' ){
+    <api-rest-view/>
   }@else {
     <intercepted-sms-view/>
   }
   
+  <!-- @for (sms of smsList; track $index) {
+    <div class="text-white">
+      <strong>From:</strong> {{ sms.sender }} <br />
+      <strong>Message:</strong> {{ sms.body }}
+    </div>
+    <hr />
+  } -->
+
 </ion-content>

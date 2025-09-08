@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-back-button defaultHref="/" slot="start"></ion-back-button>
+    <ion-title>Edit Target Message</ion-title>
+
+    <ion-button id="elip"  slot="end" shape="round" color="none" class="shadow-none border-0 text-white rounded-full">
+      <ion-icon slot="icon-only" ios="ellipsis-horizontal" md="ellipsis-vertical"></ion-icon>
+    </ion-button>
+    <ion-popover trigger="elip" #pop side="bottom" alignment="start">
+      <ng-template>
+        <ion-content class="py-1">
+          <div class="flex flex-col gap-1 text-white">
+            <ion-button fill="clear" class=" text-white" (click)="update(pop)">
+              <span class="w-full text-start min-w-[100px]">Save</span>
+            </ion-button>
+            <ion-button fill="clear" class=" text-white" (click)="update(pop)">
+              <span class="w-full text-start min-w-[100px]">Login</span>
+            </ion-button>
+            <ion-button fill="clear" (click)="cancel(pop)" class="text-start text-white" >
+              <span class="w-full text-start min-w-[100px]">Cancel</span>
+            </ion-button>
+            
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-popover>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list lines="none" class="h-full">
+    <ion-item class="py-2" [button]="true" (click)="showEditAlert('Name', apiRest.name)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Name</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.name}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+    <ion-item class="py-2" [button]="true" (click)="showEditAlert('Base Url', apiRest.baseUrl)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Base Url</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.baseUrl}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <ion-item class="py-2" [button]="true" (click)="showEditAlert('Login Url', apiRest.loginUrl)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Login Url</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.loginUrl}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+    <ion-item class="py-2" [button]="true" (click)="showEditAlert('Message Url', apiRest.messageUrl)">
+      <div class="flex flex-col gap-1 py-2">
+          <span>Message Url</span>
+          <span class="text-[12px] text-gray-400">{{apiRest.messageUrl}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-modal [isOpen]="isOpen" (didDismiss)="onDismiss()"  [initialBreakpoint]="0.5" [breakpoints]="[0,0.5, 0.7]">
+    <ng-template>
+      <div class="w-full h-full flex flex-col justify-start p-2 gap-2">
+        <ion-input [label]="currentLabel" labelPlacement="floating" [(ngModel)]="currentValue" placeholder="Enter text"></ion-input>
+        <ion-button class="m-0" (click)="closeModal()">Ok</ion-button>
+      </div>
+      
+    </ng-template>
+</ion-modal>

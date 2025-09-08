@@ -1,17 +1,29 @@
+@let targetMessages = targetMessages$ | async;
+<ion-fab slot="fixed" class="bottom-[50px] right-[20px]" vertical="bottom" horizontal="end">
+  <ion-fab-button [routerLink]="['/new-target-message']">
+    <ion-icon name="add" class="text-white"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
 <div class="h-full w-full">
   
-  <ion-list lines="none" class="h-full">
-    <h2 class="p-2 text-xl">Target Messages</h2>
+  <ion-list lines="none" class="h-full overflow-y-auto">
+    <!-- <h2 class="p-2 text-xl">Target Messages</h2> -->
     @for(tm of targetMessages; track $index){
-      <ion-item [button]="true" routerLink="/settings/edit-preference">
+      <ion-item class="py-3" [button]="true" [routerLink]="'/settings/edit-preference/'+tm.id">
         <div class="flex flex-col">
             <span>{{tm.sender}}</span>
             <span class="text-[12px] text-gray-400">{{tm.keywords}}</span>
         </div>
         <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
       </ion-item>
+    }@empty {
+      <div class="h-full flex items-center translate-y-[-80px] justify-center">
+          <p class="text-center text-gray-500">No target message</p>
+      </div>
+      
     }
       
 
   </ion-list>
 </div>
+

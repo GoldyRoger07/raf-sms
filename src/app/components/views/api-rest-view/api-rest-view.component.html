@@ -1,0 +1,42 @@
+<ion-fab slot="fixed" class="bottom-[50px] right-[20px]" vertical="bottom" horizontal="end">
+  <ion-fab-button [routerLink]="['/api-rest/new']">
+    <ion-icon name="add" class="text-white"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
+<div class="h-full w-full bg-[var(--ion-toolbar-background)]">
+    <ion-list lines="none" class=" h-[calc(100%-58px)] overflow-y-auto">
+    
+    
+    @for(ar of apiRests; track $index){
+        <ion-item [button]="true" [routerLink]="'/api-rest/edit/'+ar.id">
+            <div class="flex gap-[10px] w-full pt-2 pb-3">
+              
+              <!-- @if(im.isSend){ -->
+                <div class="bg-[var(--ion-color-primary)] w-[50px] h-[50px] text-xl font-bold flex items-center justify-center rounded-full">
+                  <span>{{ar.name[0]}}</span>
+                </div>
+        
+              <div class="flex flex-col gap-2 justify-center w-[calc(100%-65px)]" >
+                <div class="flex justify-between items-center w-full">
+                  <span class="font-bold">{{ar.name}}</span>
+                  
+                </div>
+                <p class="text-gray-300 truncate w-[220px]">
+                  {{ar.baseUrl}}
+                </p>
+              </div>  
+            </div> 
+            <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>                                         
+    </ion-item>
+      
+    }@empty {
+      <div class="h-full flex items-center  justify-center">
+          <p class="text-center text-gray-500 translate-y-[-100%]">No intercepted message</p>
+      </div>
+    }
+
+    
+    
+  </ion-list>
+</div>
+

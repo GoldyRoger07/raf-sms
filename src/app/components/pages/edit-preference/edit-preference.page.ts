@@ -6,6 +6,8 @@ import { TargetMessage } from 'src/app/models/TargetedMessage';
 import type { OverlayEventDetail } from '@ionic/core';
 import { addIcons } from 'ionicons';
 import { chevronForwardOutline, ellipsisVertical } from 'ionicons/icons';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TargetMessageService } from 'src/app/services/target-message.service';
 
 
 
@@ -14,7 +16,7 @@ import { chevronForwardOutline, ellipsisVertical } from 'ionicons/icons';
   templateUrl: './edit-preference.page.html',
   styleUrls: ['./edit-preference.page.scss'],
   standalone: true,
-  imports: [IonPopover, IonInput, IonModal, IonButton, IonIcon, IonList, IonAlert, IonButtons, IonBackButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonList, IonItem]
+  imports: [IonPopover, IonInput, IonModal, IonButton, IonIcon, IonList, IonBackButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonList, IonItem]
 })
 export class EditPreferencePage implements OnInit {
 
@@ -28,31 +30,6 @@ export class EditPreferencePage implements OnInit {
 
   isPopoverOpen = false
 
-  alertButtons = [
-    {
-      text: 'Cancel',
-      role: 'cancel',
-      handler: () => {
-        
-      }
-    },
-    {
-      text: 'OK',
-      role: 'confirm',
-      handler: () => {
-        console.log('Alert confirmed');
-      },
-    },
-  ];
-
-  alertInputs = [
-    {
-      placeholder: 'Name',
-      value: ""
-    }
-  ];
-
- 
   onDismiss() {
     this.isOpen = false;
   }
@@ -65,7 +42,7 @@ export class EditPreferencePage implements OnInit {
         this.targetMessage.sender = this.currentValue;
       break;
       case 'Keywords':
-        this.targetMessage.keywords = this.currentValue.split(',');
+        this.targetMessage.keywords = this.currentValue;
       break;
       case 'Api Url':
         this.targetMessage.apiUrl = this.currentValue;
@@ -84,12 +61,28 @@ export class EditPreferencePage implements OnInit {
     
   }
 
-  ngOnInit(){
-  }
+  
 
-  constructor(){
+  constructor(private router: Router,private activatedRoute: ActivatedRoute,private targetMessageService: TargetMessageService){
     addIcons({ chevronForwardOutline, ellipsisVertical})
   }
+
+  async  ngOnInit(){
+    const id = parseInt(this.activatedRoute.snapshot.paramMap.get('id') as string);
+    this.targetMessage = await this.targetMessageService.getTargetMessage(id) as TargetMessage
+  }
+
+  update(pop?:IonPopover){
+    this.targetMessageService.updateTargetMessage(this.targetMessage)
+    pop?.dismiss()
+    this.router.navigate(["/folder/settings"])
+  }
+
+  cancel(pop?:IonPopover){
+    pop?.dismiss()
+    this.router.navigate(["/folder/settings"])
+  }
+  
 
   
 }

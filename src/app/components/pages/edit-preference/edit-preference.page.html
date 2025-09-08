@@ -10,10 +10,10 @@
       <ng-template>
         <ion-content class="py-1">
           <div class="flex flex-col gap-1 text-white">
-            <ion-button fill="clear" class=" text-white" >
+            <ion-button fill="clear" class=" text-white" (click)="update(pop)">
               <span class="w-full text-start min-w-[100px]">Save</span>
             </ion-button>
-            <ion-button fill="clear" (click)="pop.dismiss()" class="text-start text-white" >
+            <ion-button fill="clear" (click)="cancel(pop)" class="text-start text-white" >
               <span class="w-full text-start min-w-[100px]">Cancel</span>
             </ion-button>
             
@@ -25,22 +25,22 @@
 </ion-header>
 <ion-content>
   <ion-list lines="none" class="h-full">
-    <ion-item [button]="true" (click)="showEditAlert('Sender', targetMessage.sender)">
+    <ion-item class="py-2" [button]="true" (click)="showEditAlert('Sender', targetMessage.sender)">
       <div class="flex flex-col gap-1 py-2">
           <span>Sender</span>
           <span class="text-[12px] text-gray-400">{{targetMessage.sender}}</span>
       </div>
       <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
     </ion-item>
-    <ion-item [button]="true" (click)="showEditAlert('Keywords', targetMessage.keywords.join(','))">
+    <ion-item class="py-2" [button]="true" (click)="showEditAlert('Keywords', targetMessage.keywords)">
       <div class="flex flex-col gap-1 py-2">
           <span>Keywords</span>
-          <span class="text-[12px] text-gray-400">{{targetMessage.keywords.join(",")}}</span>
+          <span class="text-[12px] text-gray-400">{{targetMessage.keywords}}</span>
       </div>
       <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
     </ion-item>
 
-    <ion-item [button]="true" (click)="showEditAlert('Api Url', targetMessage.apiUrl)">
+    <ion-item class="py-2" [button]="true" (click)="showEditAlert('Api Url', targetMessage.apiUrl)">
       <div class="flex flex-col gap-1 py-2">
           <span>Api Url</span>
           <span class="text-[12px] text-gray-400">{{targetMessage.apiUrl}}</span>

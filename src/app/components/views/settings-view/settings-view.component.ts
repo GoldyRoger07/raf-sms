@@ -1,35 +1,26 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonList, IonItem, IonIcon } from "@ionic/angular/standalone";
+import { IonList, IonItem, IonIcon, IonFab, IonFabButton } from "@ionic/angular/standalone";
 import { addIcons } from 'ionicons';
-import { chevronForwardOutline } from 'ionicons/icons';
+import { add, chevronForwardOutline } from 'ionicons/icons';
+import { Observable } from 'rxjs';
 import { TargetMessage } from 'src/app/models/TargetedMessage';
+import { TargetMessageService } from 'src/app/services/target-message.service';
 
 @Component({
   selector: 'settings-view',
   templateUrl: './settings-view.component.html',
   styleUrls: ['./settings-view.component.scss'],
-  imports: [IonIcon, IonItem, IonList, RouterLink],
+  imports: [CommonModule, IonFabButton, IonFab, IonIcon, IonItem, IonList, RouterLink],
 })
 export class SettingsViewComponent  implements OnInit {
 
-  targetMessages:TargetMessage[] = [
-    {
-      id: 1,
-      sender: 'Mon Cash',
-      keywords: ['recu', 'Txn ID:'],
-      apiUrl: 'https://raf.com/api/receive-sms'
-    },
-    {
-      id: 2,
-      sender: 'Natcash',
-      keywords: ['recu', 'Txn ID:'],
-      apiUrl: 'https://jma.com/api/receive-sms'
-    }
-  ]
+  targetMessages$!:Observable<TargetMessage[]>
 
-  constructor() { 
-    addIcons({chevronForwardOutline})
+  constructor(private targetMessageService: TargetMessageService) {
+    this.targetMessages$ = targetMessageService.targetMessages$ 
+    addIcons({chevronForwardOutline,add})
   }
 
   ngOnInit() {}
